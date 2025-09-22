@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mumbai Suburban Railway Map</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style> #map { height: 100vh; }
+  style>
+  #map { 
+    height: 100vh; 
+    width: 100%;
+  }
+  
+  /* Base marker style */
+  .leaflet-marker-icon {
+    border-radius: 50%;
+    border: 2px solid white;
+    width: 12px !important;
+    height: 12px !important;
+    margin-left: -6px !important;
+    margin-top: -6px !important;
+  }
+  
+  /* Popup styling */
+  .leaflet-popup-content {
+    font-family: Arial, sans-serif;
+    min-width: 150px;
+  }
+  
+  .leaflet-popup-content strong {
+    font-size: 14px;
+    color: #333;
+  }
+  
+  .leaflet-popup-content p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    font-weight: bold;
+  }
+  
+  /* Line-specific colors */
+  .Central {
+    background-color: #FF5733; /* Red-Orange */
+  }
+  
+  .Harbour {
+    background-color: #33A1FF; /* Sky Blue */
+  }
+  
+  .Western {
+    background-color: #33FF57; /* Green */
+  }
+  
+  [class*="Trans Harbour"],
+  .Trans {
+    background-color: #A133FF; /* Purple */
+  }
+  
+  .Uran {
+    background-color: #FF33A1; /* Pink */
+  }
+  
+  [class*="panvel-karjat"] {
+    background-color: #FFC733; /* Yellow-Orange */
+  }
+  
+  [class*="Vasai-Roha"] {
+    background-color: #33FFBD; /* Teal */
+  }
+  
+  /* For stations that belong to multiple lines */
+  [class*="Central/Harbour"] {
+    background: linear-gradient(135deg, #FF5733 50%, #33A1FF 50%);
+  }
+  
+  [class*="Central/Western"] {
+    background: linear-gradient(135deg, #FF5733 50%, #33FF57 50%);
+  }
+  
+  [class*="Harbour/Western"] {
+    background: linear-gradient(135deg, #33A1FF 50%, #33FF57 50%);
+  }
+  
+  [class*="Harbour/Trans Harbour"] {
+    background: linear-gradient(135deg, #33A1FF 50%, #A133FF 50%);
+  }
+</style>
+
+   </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map').setView([19.0760, 72.8777], 10); // Mumbai center
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const stations = [
+      { name: 'Mumbai CSMT', lat: 18.9439, lng: 72.8360, line: 'Central / Harbour' }, // approx :contentReference[oaicite:2]{index=2}
+      { name: 'Kalyan Junction', lat: 19.2333, lng: 73.1167, line: 'Central' },
+{name :"Masjid",lat:18.9523,lng:72.83818,line:'Central/Harbour'},
+{name:"Chinchpokli",lat:18.98710,lng:72.83258,line:'Central'},
+{name:"Currey Road",lat:18.994265,lng:72.83258,line:'Central'},
+{name:"Sandhurst Road",lat:18.9615,lng:72.84,line:'Central/Harbour'},
+{name:"Byculla",lat:18.9766,lng:72.8328,line:'Central'},
+{name:"Parel",lat:19.00948,lng:72.83798,line:'Central'},
+{name:"Dadar",lat:19.0191,lng:72.8430,line:'Central/Western'},
+{name:"Matunga",lat:19.02728,lng:72.85039,line:'Central'},
+{name:"Sion",lat:19.046516,lng:72.863443,line:'Central'},
+{name:"Kurla",lat:19.065439,lng:72.879635,line:'Central/Harbour'},
+{name:"Vidyavihar",lat:19.079504,lng:72.897132,line:'Central'},
+{name:"Ghatkopar",lat:19.085573,lng:72.908150,line:'Central'},
+{name:"Vikhroli",lat:19.111443,lng:72.927989,line:'Central'},
+{name:"Kanjur Marg",lat:19.129395,lng:72.928290,line:'Central'},
+{name:"Bhandup",lat:19.143745,lng:72.938454,line:'Central'},
+{name:"Nahur",lat:19.154875,lng:72.946735,line:'Central'},
+{name:"Mulund",lat:19.171805,lng:72.956091,line:'Central'},
+{name:"Thane Junction",lat:19.186378,lng:72.975919,line:'Central/Trans Harbour'},
+{name:"Kalwa",lat:19.195180,lng:72.996321,line:'Central'},
+{name:"Mumbra",lat:19.189762,lng:73.023144,line:'Central'},
+{name:"Diva Junction",lat:19.188581,lng:73.041224,line:'Central'},
+{name:"Kopar",lat:19.212375,lng:73.078657,line:'Central'},
+{name:"Dombivli",lat:19.217967,lng:73.0861449,line:'Central'},
+{name:"Thakurli",lat:19.225555,lng:73.096886,line:'Central'},
+{name:"Shahad",lat:19.243662,lng:73.158114,line:'Central'},
+{name:"Dockyard Road",lat:18.966475,lng:72.844316,line:'Harbour'},
+{name:"Reay Road",lat:18.977566,lng:72.844096,line:'Harbour'},
+{name:"Cotton Green",lat:18.987165,lng:72.843921,line:"Harbour"},
+{name:"Sewri",lat:18.998672,lng:72.854433,line:'Harbour'},
+{name:"Wadala Road",lat:19.016170,lng:72.859064,line:'Harbour'},
+{name:"King's Circle",lat:19.031711,lng:72.857671,line:'Harbour/Western'},
+{name:"Guru Tegh Bahadur Nagar",lat:19.037949,lng:72.864339,line:'Harbour'},
+{name:"Chuna Bhatti",lat:19.051716,lng:72.869093,line:'Harbour'},
+{name:"Tilak Nagar",lat:19.065727,lng:72.890491,line:'Harbour'},
+{name:"Chembur",lat:19.062621,lng:72.901182,line:'Harbour'},
+{name:"Govandi",lat:19.055325,lng:72.915108,line:'Harbour'},
+{name:"Mankhurd",lat:19.048213,lng:72.932382,line:'Harbour'},
+{name:"Vashi",lat:19.063237,lng:72.998800,line:'Harbour/Trans Harbour'},
+{name:"Sanpada",lat:19.065933,lng:73.009561,line:'Harbour/Trans Harbour'},
+{name:"Turbhe",lat:19.076262,lng:73.017827,line:'Trans Harbour'},
+{name:"Koparkhairne",lat:19.13257,lng:73.011331,line:'Trans Harbour'},
+{name:"Ghansoli",lat:19.116358,lng:73.007011,line:'Trans Harbour'},
+{name:"Rabale",lat:19.136611,lng:73.002843,line:'Trans Harbour'},
+{name:"Airoli",lat:19.158430,lng:72.999373,line:'Trans Harbour'},
+{name:"Digha Gaon",lat:19.1806685,lng:72.994454,line:'Trans Harbour'},
+{name:"Ambivli",lat:19.267632,lng:73.171853,line:'Central'},
+{name:"Titwala",lat:19.296220,lng:73.203141,line:'Central'},
+{name:"Khadavli",lat:19.356714,lng:73.219037,line:'Central'},
+{name:"Vasind",lat:19.406465,lng:73.267443,line:'Central'},
+{name:"Asangaon",lat:19.439959,lng:73.308136,line:'Central'},
+{name:"Atgaon",lat:19.502896,lng:73.328709,line:'Central'},
+{name:"Khardi",lat:19.580210,lng:73.393833,line:'Central'},
+{name:"Kasara",lat:19.648210,lng:73.473582,line:'Central'},
+{name:"Vithalwadi",lat:19.228237,lng:73.149491,line:'Central'},
+{name:"Ulhasnagar",lat:19.217830,lng:73.163171,line:'Central'},
+{name:"Ambernath",lat:19.209404,lng:73.185200,line:'Central'},
+{name:"Badlapur",lat:19.166605,lng:73.238859,line:'Central'},
+{name:"Vangani",lat:19.094332,lng:73.300915,line:'Central'},
+{name:"Shelu",lat:19.063496,lng:73.317937,line:'Central'},
+{name:"Neral",lat:19.027370,lng:73.318468,line:'Central'},
+{name:"Bhivpuri Road",lat:18.970542,lng:73.331415,line:'Central'},
+{name:"Karjat",lat:18.909963,lng:73.320649,line:'Central'},
+{name:"Palasdhari",lat:18.884379,lng:73.30823,line:'Central'},
+{name:"Kelavli",lat:18.845088,lng:73.318856,line:'Central'},
+{name:"Dolavli",lat:18.833824,lng:73.320099,line:'Central'},
+{name:"Lowjee",lat:18.809654,lng:73.335184,line:'Central'},
+{name:"Khopoli",lat:18.788453,lng:73.346054,line:'Central'},
+
+    ];
+
+    stations.forEach(station => {
+      L.marker([station.lat, station.lng])
+        .bindPopup(`<strong>${station.name}</strong><br>${station.line}`)
+        .addTo(map);
+    });
+  </script>
+</body>
+</html>
